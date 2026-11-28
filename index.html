@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c2331">
+  <title>Ingrids Adventskalender 2026</title>
+  <link rel="stylesheet" href="kalender.css">
+  <link rel="stylesheet" href="weihnachten.css">
+  <script src="tagesspruch.js"></script>
+  <script type="module" src="kalender.js"></script>
+</head>
+<body>
+  <main aria-label="Ingrids Adventskalender">
+    <div class="scene" id="scene">
+      <span class="star" aria-hidden="true"></span>
+      <span class="lantern" aria-hidden="true"></span>
+    </div>
+  </main>
+  <label class="test"><input type="checkbox" id="test"> Testmodus</label>
+  <dialog id="chapter" aria-labelledby="heading">
+    <div class="chapter-inner">
+      <header class="chapter-header">
+        <button type="button" id="back">← Zum Kalender</button>
+        <span id="date"></span>
+      </header>
+      <h1 id="heading" tabindex="-1"></h1>
+      <section id="door-content">
+        <button type="button" id="open-story" class="puzzle-card">
+          <span><strong>Weihnachtsgeschichte</strong><small id="preview-title"></small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <aside id="daily-saying" aria-labelledby="daily-saying-title" hidden>
+          <h2 id="daily-saying-title">Tagesspruch</h2>
+        </aside>
+        <p id="locked" hidden></p>
+      </section>
+      <article id="story" hidden></article>
+    </div>
+  </dialog>
+</body>
+</html>
