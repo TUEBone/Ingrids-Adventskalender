@@ -1,11 +1,32 @@
 import { chapters } from './geschichte.js';
 
-const coordinates = [
-  [405,1395],[131,303],[666,511],[57,1389],[545,1554],[140,471],
-  [753,1318],[395,666],[65,974],[489,1383],[770,470],[190,1534],
-  [333,1445],[806,730],[278,1491],[657,1386],[62,811],[711,1510],
-  [574,1633],[313,1365],[317,1732],[565,1691],[705,1668],[459,1777],
+const cuts=[
+ 'M6 1 L3 2 1 5 1.5 12 4 15 7 14 9 11 8.5 4 6 1',
+ 'M2 5 L5 2 5.3 9 5 15 M2 15 L8 15',
+ 'M1 4 L3 2 7 1.5 9 4 7 8 2 13 1 15 9 14.5',
+ 'M1 3 L4 1.5 8 2 8 5 5 8 8 9 9 12 7 15 3 15 1 13',
+ 'M6 1 L1 10 9 10 M7 4 L6.5 15',
+ 'M9 2 L2 2.5 1.5 8 6 7 9 10 8 13 5 15 1 13',
+ 'M8 2 L5 1.5 2 5 1 10 2 13 5 15 8 13 9 10 6 8 2 9',
+ 'M1 2 L9 1.5 6 8 3 15',
+ 'M5 8 L2 5 2 2.5 6 1.5 8 4 7 7 3 9 1 12 3 15 7 15 9 12 7 9 5 8',
+ 'M8 8 L4 9 1 6 2 3 5 1.5 8 3 9 7 7 12 4 15 2 14'
 ];
+function engrave(day){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  const digits=String(day);
+  svg.setAttribute('viewBox','0 0 '+(digits.length*11)+' 17');
+  svg.setAttribute('aria-hidden','true');
+  [...digits].forEach((digit,index)=>{
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',cuts[Number(digit)]);
+    path.setAttribute('transform','translate('+(index*11)+' 0)');
+    svg.append(path);
+  });
+  return svg;
+}
+
+const coordinates = [[146, 519, -3, 8], [18, 110, 12, 11], [188, 273, 9, 8], [29, 523, -6, 11], [192, 585, -5, 9], [79, 207, 13, 8], [299, 488, -12, 12], [115, 266, 4, 7], [13, 354, 3, 12], [181, 535, -6, 8], [48, 259, -22, 8], [80, 588, -9, 9], [131, 551, 2, 8], [308, 278, -3, 11], [125, 597, -3, 10], [254, 551, 11, 12], [12, 312, 2, 10], [301, 558, 9, 13], [191, 617, -4, 11], [115, 562, 4, 8], [133, 651, 0, 13], [205, 643, -5, 11], [262, 650, -4, 12], [214, 678, 2, 14]];
 const lightInk = new Set([3,8,11]);
 const scene = document.querySelector('#scene');
 const chapter = document.querySelector('#chapter');
@@ -108,19 +129,19 @@ chapter.addEventListener('close', async () => {
   test.disabled = false;
 });
 
-coordinates.forEach(([x,y],index) => {
+coordinates.forEach(([x,y,angle,size],index) => {
   const day = index + 1;
-  const left = x / 852;
-  const top = y / 1846;
+  const left = x / 320;
+  const top = y / 693;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'door';
   button.setAttribute('aria-label', 'Türchen ' + day);
   button.dataset.ink = lightInk.has(day) ? 'night' : 'stone';
   if (progress.opened[day]) button.dataset.opened = '';
-  button.style.cssText = `left:${100*left}%;top:${100*top}%;--angle:${(day%5-2)*4}deg;--crop:${100*(left-.0525)/.895}% ${100*(top-.0225)/.955}%`;
+  button.style.cssText = `left:${100*left}%;top:${100*top}%;--angle:${angle}deg;--cut-size:${size/320*100}cqw;--crop:${100*(left-.0525)/.895}% ${100*(top-.0225)/.955}%`;
   const number = document.createElement('span');
-  number.textContent = day;
+  number.append(engrave(day));
   button.append(number);
   button.onclick = async () => {
     if (busy) return;
