@@ -1,3 +1,4 @@
+import './tuerchen-advent.js';
 import { chapters } from './geschichte.js';
 
 const cuts=[
@@ -57,7 +58,7 @@ const pause = time => new Promise(resolve => setTimeout(resolve,
 
 function showDay(available) {
   date.textContent = activeDay + '. Dezember';
-  heading.textContent = available ? 'Türchen ' + activeDay : 'Dieses Türchen schläft noch';
+  heading.textContent = available ? 'Türchen ' + activeDay : 'Benimm dich';
   back.textContent = '← Zum Kalender';
   story.hidden = true;
   story.replaceChildren();
@@ -66,6 +67,7 @@ function showDay(available) {
   storyButton.querySelector('small').textContent = available ? chapters[activeDay - 1].title : '';
   locked.hidden = available;
   locked.textContent = available ? '' : 'Es öffnet sich am ' + date.textContent + ' 2026.';
+  if (!available) santaWarning(locked);
   showDailySaying(available ? activeDay : undefined);
   chapter.scrollTop = 0;
 }
@@ -151,13 +153,13 @@ coordinates.forEach(([x,y,angle,size],index) => {
     activeDay = day;
     activeDoor = button;
     const available = testing || new Date() >= new Date(2026,11,day);
-    if (available) {
+    {
       button.classList.add('opening');
       await pause(1000);
       scene.style.transformOrigin = `${100*left}% ${100*top}%`;
       scene.style.transform = `translate(${(.5-left)*scene.clientWidth}px,${(.5-top)*scene.clientHeight}px) scale(22)`;
       await pause(2000);
-      if (!testing) {
+      if (available && !testing) {
         progress.opened[day] = true;
         button.dataset.opened = '';
         save();
