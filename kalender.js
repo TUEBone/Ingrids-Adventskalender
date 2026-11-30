@@ -37,18 +37,18 @@ const storyButton = document.querySelector('#open-story');
 const heading = document.querySelector('#heading');
 const date = document.querySelector('#date');
 const back = document.querySelector('#back');
-const test = document.querySelector('#test');
+
 const locked = document.querySelector('#locked');
 const storageKey = 'ingrid-advent-2026';
 const title = 'Die Straße der kleinen Lichter';
-test.checked = new URLSearchParams(location.search).has('test');
+
 let progress = { opened: {}, choices: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved?.opened && saved?.choices) progress = saved;
 } catch {}
-const trialChoices = {};
-let activeDoor, activeDay, testing, busy = false;
+
+let activeDoor, activeDay, busy = false;
 const save = () => {
   try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
 };
@@ -78,7 +78,7 @@ function addParagraph(text) {
 }
 storyButton.onclick = () => {
   const entry = chapters[activeDay - 1];
-  const choices = testing ? trialChoices : progress.choices;
+  const choices = progress.choices;
   heading.textContent = entry.title;
   date.textContent = activeDay + '. Dezember · ' + title;
   back.textContent = '← Zum Türchen';
@@ -102,7 +102,7 @@ storyButton.onclick = () => {
         if (option) choices[activeDay] = option;
         else delete choices[activeDay];
         for (const peer of buttons) peer.setAttribute('aria-pressed', String(peer === button));
-        if (!testing) save();
+        save();
       };
       return button;
     });
@@ -128,12 +128,12 @@ chapter.addEventListener('close', async () => {
   activeDoor.classList.remove('opening');
   activeDoor.focus({preventScroll:true});
   busy = false;
-  test.disabled = false;
+  
 });
 
 coordinates.forEach(([x,y,angle,size],index) => {
   const day = index + 1;
-  const left = x / 320;
+  const left = 0.115 + 0.77 * x / 320;
   const top = y / 693;
   const button = document.createElement('button');
   button.type = 'button';
@@ -141,25 +141,25 @@ coordinates.forEach(([x,y,angle,size],index) => {
   button.setAttribute('aria-label', 'Türchen ' + day);
   button.dataset.ink = lightInk.has(day) ? 'night' : 'stone';
   if (progress.opened[day]) button.dataset.opened = '';
-  button.style.cssText = `left:${100*left}%;top:${100*top}%;--angle:${angle}deg;--cut-size:${size/320*100}cqw;--crop:${100*(left-.0525)/.895}% ${100*(top-.0225)/.955}%`;
+  button.style.cssText = `left:${100*left}%;top:${100*top}%;--angle:${angle}deg;--cut-size:${size/320*77}cqw;--crop:${100*(left-.0525)/.895}% ${100*(top-.0225)/.955}%`;
   const number = document.createElement('span');
   number.append(engrave(day));
   button.append(number);
   button.onclick = async () => {
     if (busy) return;
     busy = true;
-    test.disabled = true;
-    testing = test.checked;
+    
+    
     activeDay = day;
     activeDoor = button;
-    const available = testing || new Date() >= new Date(2026,11,day);
+    const available = new Date() >= new Date(2026,11,day);
     {
       button.classList.add('opening');
       await pause(1000);
       scene.style.transformOrigin = `${100*left}% ${100*top}%`;
       scene.style.transform = `translate(${(.5-left)*scene.clientWidth}px,${(.5-top)*scene.clientHeight}px) scale(22)`;
       await pause(2000);
-      if (available && !testing) {
+      if (available) {
         progress.opened[day] = true;
         button.dataset.opened = '';
         save();
