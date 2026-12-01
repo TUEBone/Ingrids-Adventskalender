@@ -12,7 +12,7 @@
 </head>
 <body>
   <main aria-label="Ingrids Adventskalender">
-    <div class="scene" id="scene"><div class="motivhimmel" aria-hidden="true"><i class="schweif"></i></div>
+    <div class="scene" id="scene"><div class="winter-sky" aria-hidden="true"><i class="meteor"></i></div><div class="motivhimmel" aria-hidden="true"><i class="schweif"></i></div>
       <span class="star" aria-hidden="true"></span>
       <span class="lantern" aria-hidden="true"></span>
     </div>
@@ -96,4 +96,15 @@ radial-gradient(circle,#fffbd4 1px,#ffc96d 1.6px,transparent 3.6px) right center
 })();
 </script>
 </body>
-<style>.motivhimmel{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}.motivhimmel .schweif{position:absolute;left:79%;top:5%;width:clamp(72px,23%,165px);height:3px;border-radius:100%;background:linear-gradient(90deg,#fffbdf 1%,#ffe6b7 6%,#cebdf695 41%,transparent);filter:drop-shadow(0 0 3px #fff3cc);animation:motivStern 5s linear infinite}@keyframes motivStern{0%,9%{opacity:0;transform:translate(0,0) rotate(-23deg)}11%{opacity:1}26%,100%{opacity:0;transform:translate(-52cqw,22cqw) rotate(-23deg)}}@media(prefers-reduced-motion:reduce){.motivhimmel{display:none}}</style></html>
+<style>.motivhimmel{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}.motivhimmel .schweif{position:absolute;left:79%;top:5%;width:clamp(72px,23%,165px);height:3px;border-radius:100%;background:linear-gradient(90deg,#fffbdf 1%,#ffe6b7 6%,#cebdf695 41%,transparent);filter:drop-shadow(0 0 3px #fff3cc);animation:motivStern 5s linear infinite}@keyframes motivStern{0%,9%{opacity:0;transform:translate(0,0) rotate(-23deg)}11%{opacity:1}26%,100%{opacity:0;transform:translate(-52cqw,22cqw) rotate(-23deg)}}@media(prefers-reduced-motion:reduce){.motivhimmel{display:none}}</style><style>.winter-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}.winter-sky .meteor{position:absolute;opacity:0;animation:francescaMeteor 5s linear infinite}@keyframes francescaMeteor {
+  0%,8% { opacity:0; transform:translate(0,0) rotate(-20deg); }
+  11% { opacity:.96; }
+  28%,100% { opacity:0; transform:translate(-145%,7dvh) rotate(-20deg); }
+}
+.winter-sky .meteor {
+  top:6%; right:12%; width:clamp(84px,29%,200px); height:4px;
+  border-radius:90% 30% 30% 90%;
+  background:linear-gradient(90deg,#fff9e6 0 3%,#ffcfa3b0 10%,#d8c2ffaa 33%,transparent 98%);
+  filter:drop-shadow(0 0 3px #f5d3c9);
+}
+@media(prefers-reduced-motion:reduce){.winter-sky{display:none}}</style></html>
